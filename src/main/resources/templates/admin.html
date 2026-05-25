@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema de Examen de Admisión</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body class="bg-[#F8F7F2] font-sans flex min-h-screen">
+
+<!-- SIDEBAR -->
+<aside
+        class="w-72 bg-gradient-to-b from-[#1E3D2F] to-[#2F5D3A] text-white p-6 flex flex-col justify-between rounded-r-3xl shadow-2xl">
+
+    <div>
+
+        <!-- Logo -->
+        <div class="mb-12">
+
+            <div class="flex items-center gap-4 mb-3">
+
+                <div
+                        class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div>
+                    <h1 class="text-2xl font-bold">
+                        Admisión
+                    </h1>
+
+                    <p class="text-sm text-gray-200">
+                        Sistema UNICA
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Navegación -->
+        <nav class="space-y-3">
+
+            <a href="/admin"
+               class="flex items-center gap-3 bg-white/10 hover:bg-white/20 transition duration-300 p-4 rounded-2xl">
+
+                <i class="fa-solid fa-house text-lg"></i>
+                <span>Inicio</span>
+
+            </a>
+
+
+
+            <a href="/vacantes"
+               class="flex items-center gap-3 hover:bg-white/10 transition duration-300 p-4 rounded-2xl">
+
+                <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                <span>Vacantes</span>
+
+            </a>
+
+            <a href="/reportes"
+               class="flex items-center gap-3 hover:bg-white/10 transition duration-300 p-4 rounded-2xl">
+
+                <i class="fa-solid fa-chart-column text-lg"></i>
+                <span>Reportes</span>
+
+            </a>
+
+
+
+        </nav>
+
+    </div>
+
+
+
+
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 p-10 overflow-y-auto">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-10">
+
+        <div>
+
+            <h1 class="text-4xl font-bold text-[#1E3D2F]">
+                ¡Bienvenido!
+            </h1>
+
+            <p class="text-gray-500 mt-2 text-lg">
+                Gestiona los archivos del examen de admisión
+            </p>
+
+        </div>
+
+        <!-- Usuario -->
+        <div class="flex items-center gap-5">
+
+            <!-- Notificación -->
+            <button
+                    class="bg-white shadow-md p-4 rounded-full hover:scale-105 transition duration-300">
+
+                <i class="fa-regular fa-bell text-[#1E3D2F] text-lg"></i>
+
+            </button>
+
+            <!-- Perfil -->
+            <div
+                    class="bg-white px-5 py-3 rounded-2xl shadow-md flex items-center gap-4">
+
+                <div
+                        class="w-12 h-12 rounded-full bg-[#DDE5D3] flex items-center justify-center text-[#1E3D2F] font-bold">
+
+                    A
+
+                </div>
+
+                <div>
+
+                    <p class="font-semibold text-[#1E3D2F]">
+                        Administrador
+                    </p>
+
+                    <p class="text-sm text-gray-500">
+                        admin@unica.edu.pe
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <form action="/admin/procesar-examen" method="post" enctype="multipart/form-data"
+          class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+        <!-- SUBIR ARCHIVOS -->
+        <section class="bg-white rounded-3xl shadow-md p-6">
+
+            <div class="flex items-center gap-4 mb-4">
+                <div class="w-16 h-16 rounded-2xl bg-[#EEF4E7] flex items-center justify-center text-[#2F5D3A] text-2xl">
+                    <i class="fa-solid fa-upload"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-[#1E3D2F]">Subir Archivos</h2>
+                    <p class="text-gray-500">Carga el archivo de respuestas</p>
+                </div>
+            </div>
+
+            <!-- RESPUESTAS -->
+            <div class="border border-gray-100 rounded-2xl p-4 mb-3">
+                <h3 class="font-semibold text-lg mb-3 flex items-center gap-2 text-[#1E3D2F]">
+                    <i class="fa-solid fa-file-lines"></i> Respuestas
+                </h3>
+                <input type="file" name="respuestasFile"
+                       class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4
+                   file:rounded-xl file:border-0 file:bg-[#2F5D3A] file:text-white">
+            </div>
+
+        </section>
+
+        <!-- PROCESAR EXAMEN -->
+        <section class="bg-white rounded-3xl shadow-md p-8 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-[#EEF4E7] flex items-center justify-center text-[#2F5D3A] text-2xl">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-[#1E3D2F]">Procesar Examen</h2>
+                        <p class="text-gray-500">Procesa el archivo cargado</p>
+                    </div>
+                </div>
+                <div class="flex justify-center my-16">
+                    <div class="w-52 h-52 rounded-full bg-[#EEF4E7] flex items-center justify-center">
+                        <i class="fa-solid fa-chart-simple text-7xl text-[#2F5D3A]"></i>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-[#1E3D2F] mb-4">Todo listo para procesar</h3>
+                    <p class="text-gray-500 text-lg">
+                        Asegúrate de haber cargado correctamente el archivo de respuestas.
+                    </p>
+                </div>
+            </div>
+            <button type="submit"
+                    class="w-full mt-10 bg-gradient-to-r from-[#1E3D2F] to-[#2F5D3A]
+                text-white py-5 rounded-2xl font-bold text-lg
+                hover:scale-[1.02] transition duration-300
+                flex items-center justify-center gap-3 shadow-lg">
+                <i class="fa-solid fa-play"></i>
+                Procesar Examen
+            </button>
+        </section>
+    </form>
+
+</main>
+
+</body>
+
+</html>

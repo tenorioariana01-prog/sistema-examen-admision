@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Sistema de Examen de Admisión</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body class="bg-[#F8F7F2] font-sans flex min-h-screen">
+
+<!-- SIDEBAR -->
+<aside
+        class="w-72 bg-gradient-to-b from-[#1E3D2F] to-[#2F5D3A]
+               text-white p-6 flex flex-col justify-between
+               rounded-r-3xl shadow-2xl">
+
+    <div>
+
+        <!-- LOGO -->
+        <div class="mb-12">
+
+            <div class="flex items-center gap-4">
+
+                <div
+                        class="w-14 h-14 rounded-2xl
+                               bg-white/10
+                               flex items-center justify-center text-2xl">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <div>
+
+                    <h1 class="text-2xl font-bold">
+                        Admisión
+                    </h1>
+
+                    <p class="text-sm text-gray-200">
+                        Sistema UNICA
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MENU -->
+        <nav class="space-y-3">
+
+            <a href="/admin"
+               class="flex items-center gap-3
+                      hover:bg-white/10
+                      transition duration-300
+                      p-4 rounded-2xl">
+
+                <i class="fa-solid fa-house text-lg"></i>
+
+                <span>Inicio</span>
+
+            </a>
+
+
+
+            <a href="/admin/historial"
+               class="flex items-center gap-3
+                      hover:bg-white/10
+                      transition duration-300
+                      p-4 rounded-2xl">
+
+                <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+
+                <span>Vacantes</span>
+
+            </a>
+
+            <a href="/admin/reportes"
+               class="flex items-center gap-3
+                      hover:bg-white/10
+                      transition duration-300
+                      p-4 rounded-2xl">
+
+                <i class="fa-solid fa-chart-column text-lg"></i>
+
+                <span>Reportes</span>
+
+            </a>
+
+
+            </a>
+
+        </nav>
+
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 p-10 overflow-y-auto">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-10">
+
+        <div>
+
+            <h1 class="text-4xl font-bold text-[#1E3D2F]">
+                Resultados del Examen
+            </h1>
+
+            <p class="text-gray-500 mt-2 text-lg">
+                Gestión y visualización de resultados
+            </p>
+
+
+
+        </div>
+
+        <!-- PERFIL -->
+        <div class="flex items-center gap-5">
+
+            <!-- NOTIFICACION -->
+            <button
+                    class="bg-white shadow-md p-4 rounded-full
+                           hover:scale-105 transition duration-300">
+
+                <i class="fa-regular fa-bell text-[#1E3D2F] text-lg"></i>
+
+            </button>
+
+            <!-- USUARIO -->
+            <div
+                    class="bg-white px-5 py-3 rounded-2xl shadow-md
+                           flex items-center gap-4">
+
+                <div
+                        class="w-12 h-12 rounded-full
+                               bg-[#DDE5D3]
+                               flex items-center justify-center
+                               text-[#1E3D2F] font-bold">
+
+                    A
+
+                </div>
+
+                <div>
+
+                    <p class="font-semibold text-[#1E3D2F]">
+                        Administrador
+                    </p>
+
+                    <p class="text-sm text-gray-500">
+                        admin@unica.edu.pe
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RESULTADOS -->
+    <section class="bg-white rounded-3xl shadow-md p-6">
+
+        <!-- HEADER TABLA -->
+        <div class="flex flex-col lg:flex-row
+                    lg:items-center
+                    lg:justify-between
+                    gap-4 mb-6">
+
+            <div>
+
+                <h2 class="text-3xl font-bold text-[#1E3D2F]
+                           flex items-center gap-3">
+
+                    <div
+                            class="w-14 h-14 rounded-2xl
+                                   bg-[#EEF4E7]
+                                   flex items-center justify-center
+                                   text-[#2F5D3A]">
+
+                        <i class="fa-solid fa-table"></i>
+
+                    </div>
+
+                    Resultados Procesados
+
+                </h2>
+
+                <p class="text-gray-500 mt-2">
+                    Lista de postulantes procesados
+                </p>
+
+            </div>
+
+            <!-- BUSCADOR -->
+            <div class="flex items-center gap-3">
+
+                <div class="relative">
+
+                    <i
+                            class="fa-solid fa-magnifying-glass
+                                   absolute left-4 top-1/2
+                                   -translate-y-1/2
+                                   text-gray-400"></i>
+
+                    <input type="text"
+                           placeholder="Buscar postulante..."
+                           class="pl-11 pr-4 py-3 rounded-2xl
+                                  border border-gray-200
+                                  focus:outline-none
+                                  focus:ring-2
+                                  focus:ring-[#2F5D3A]
+                                  w-72">
+
+                </div>
+
+                <a href="/admin/reportes/pdf"
+                   target="_blank"
+                   class="flex items-center gap-2
+          bg-red-600 hover:bg-red-700
+          text-white px-6 py-3
+          rounded-2xl font-bold
+          transition duration-300 shadow-md">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Reporte PDF
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+
+            <!-- TOTAL -->
+            <div class="bg-[#F7F8F5] rounded-2xl p-5">
+
+                <div class="flex items-center justify-between">
+
+                    <div>
+
+                        <p class="text-gray-500 text-sm">
+                            Total Postulantes
+                        </p>
+
+                        <h3 class="text-3xl font-bold text-[#1E3D2F] mt-2"
+                            th:text="${totalPostulantes}">
+                        </h3>
+
+                    </div>
+
+                    <div
+                            class="w-14 h-14 rounded-2xl bg-white
+                                   flex items-center justify-center
+                                   text-[#2F5D3A] text-xl">
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MAX CORRECTAS -->
+            <div class="bg-[#F7F8F5] rounded-2xl p-5">
+
+                <div class="flex items-center justify-between">
+
+                    <div>
+
+                        <p class="text-gray-500 text-sm">
+                            Mayor Correctas
+                        </p>
+
+                        <h3 class="text-3xl font-bold text-green-700 mt-2"
+                            th:text="${maxCorrectas}">
+                        </h3>
+
+                    </div>
+
+                    <div
+                            class="w-14 h-14 rounded-2xl bg-green-100
+                                   flex items-center justify-center
+                                   text-green-700 text-xl">
+
+                        <i class="fa-solid fa-check"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PUNTAJE -->
+            <div class="bg-[#F7F8F5] rounded-2xl p-5">
+
+                <div class="flex items-center justify-between">
+
+                    <div>
+
+                        <p class="text-gray-500 text-sm">
+                            Puntaje Máximo
+                        </p>
+
+                        <h3 class="text-3xl font-bold text-[#1E3D2F] mt-2"
+                            th:text="${puntajeMaximo}">
+                        </h3>
+
+                    </div>
+
+                    <div
+                            class="w-14 h-14 rounded-2xl bg-[#EEF4E7]
+                                   flex items-center justify-center
+                                   text-[#2F5D3A] text-xl">
+
+                        <i class="fa-solid fa-trophy"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+        <!-- TABLA -->
+        <div class="overflow-x-auto border border-gray-100 rounded-3xl">
+
+            <table class="w-full border-collapse">
+
+                <!-- HEAD -->
+                <thead>
+
+                <tr class="bg-[#F7F8F5] text-[#1E3D2F]">
+
+                    <th class="text-left px-6 py-5 font-semibold">
+                        Código
+                    </th>
+
+
+                    <th class="text-center px-6 py-5 font-semibold">
+                        Correctas
+                    </th>
+
+                    <th class="text-center px-6 py-5 font-semibold">
+                        Incorrectas
+                    </th>
+
+                    <th class="text-center px-6 py-5 font-semibold">
+                        En Blanco
+                    </th>
+
+                    <th class="text-center px-6 py-5 font-semibold">
+                        Puntaje
+                    </th>
+
+                    <th class="text-center px-6 py-5 font-semibold">
+                        Mérito
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+                <tr th:each="resultado : ${resultados}"
+                    class="border-t border-gray-100 hover:bg-[#FAFBF8] transition duration-200">
+
+                    <!-- CODIGO -->
+                    <td class="px-6 py-5 font-semibold text-[#1E3D2F]">
+                        <span th:text="${resultado.codigo}"></span>
+                    </td>
+
+                    <!-- CORRECTAS -->
+                    <td class="px-6 py-5 text-center">
+        <span class="bg-green-100 text-green-700 px-4 py-2 rounded-xl font-semibold"
+              th:text="${resultado.correctas}"></span>
+                    </td>
+
+                    <!-- INCORRECTAS -->
+                    <td class="px-6 py-5 text-center">
+        <span class="bg-red-100 text-red-700 px-4 py-2 rounded-xl font-semibold"
+              th:text="${resultado.incorrectas}"></span>
+                    </td>
+
+                    <!-- EN BLANCO -->
+                    <td class="px-6 py-5 text-center">
+        <span class="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl font-semibold"
+              th:text="${resultado.enBlanco}"></span>
+                    </td>
+
+                    <!-- PUNTAJE -->
+                    <td class="px-6 py-5 text-center">
+        <span class="bg-[#EEF4E7] text-[#1E3D2F] px-5 py-2 rounded-xl font-bold"
+              th:text="${#numbers.formatDecimal(resultado.puntajeTotal,1,2)}"></span>
+                    </td>
+
+                    <!-- MÉRITO -->
+                    <td class="px-6 py-5 text-center">
+        <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-xl font-semibold"
+              th:text="${resultado.merito}"></span>
+                    </td>
+                </tr>
+                </tbody>
+
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

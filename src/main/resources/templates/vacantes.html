@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Vacantes - Sistema de Admisión</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body class="bg-[#F8F7F2] font-sans flex min-h-screen">
+
+<!-- SIDEBAR -->
+<aside
+        class="w-72 bg-gradient-to-b from-[#1E3D2F] to-[#2F5D3A]
+               text-white p-6 flex flex-col justify-between
+               rounded-r-3xl shadow-2xl">
+
+    <div>
+
+        <!-- LOGO -->
+        <div class="mb-12">
+
+            <div class="flex items-center gap-4">
+
+                <div
+                        class="w-14 h-14 rounded-2xl
+                               bg-white/10
+                               flex items-center justify-center text-2xl">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <div>
+
+                    <h1 class="text-2xl font-bold">
+                        Admisión
+                    </h1>
+
+                    <p class="text-sm text-gray-200">
+                        Sistema UNICA
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MENU -->
+        <nav class="space-y-3">
+
+            <a href="/admin"
+               class="flex items-center gap-3
+                      hover:bg-white/10
+                      transition duration-300
+                      p-4 rounded-2xl">
+
+                <i class="fa-solid fa-house text-lg"></i>
+                <span>Inicio</span>
+
+            </a>
+
+
+
+            <a href="/vacantes"
+               class="flex items-center gap-3
+                      bg-white/10
+                      hover:bg-white/20
+                      transition duration-300
+                      p-4 rounded-2xl">
+
+                <i class="fa-solid fa-building-columns text-lg"></i>
+                <span>Vacantes</span>
+
+            </a>
+
+            <a href="/admin/reportes"
+               class="flex items-center gap-3
+                      hover:bg-white/10
+                      transition duration-300
+                      p-4 rounded-2xl">
+
+                <i class="fa-solid fa-chart-column text-lg"></i>
+                <span>Reportes</span>
+
+            </a>
+
+        </nav>
+
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 p-10 overflow-y-auto">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-10">
+
+        <div>
+
+            <h1 class="text-4xl font-bold text-[#1E3D2F]">
+                Gestión de Vacantes
+            </h1>
+
+            <p class="text-gray-500 mt-2 text-lg">
+                Administra las vacantes disponibles por carrera
+            </p>
+
+        </div>
+
+        <!-- PERFIL -->
+        <div class="flex items-center gap-5">
+
+            <!-- NOTIFICACION -->
+            <button
+                    class="bg-white shadow-md p-4 rounded-full
+                           hover:scale-105 transition duration-300">
+
+                <i class="fa-regular fa-bell text-[#1E3D2F] text-lg"></i>
+
+            </button>
+
+            <!-- USUARIO -->
+            <div
+                    class="bg-white px-5 py-3 rounded-2xl shadow-md
+                           flex items-center gap-4">
+
+                <div
+                        class="w-12 h-12 rounded-full
+                               bg-[#DDE5D3]
+                               flex items-center justify-center
+                               text-[#1E3D2F] font-bold">
+
+                    A
+
+                </div>
+
+                <div>
+
+                    <p class="font-semibold text-[#1E3D2F]">
+                        Administrador
+                    </p>
+
+                    <p class="text-sm text-gray-500">
+                        admin@unica.edu.pe
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GRID -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+        <!-- FORMULARIO -->
+        <section class="bg-white rounded-3xl shadow-md p-6">
+
+            <div class="flex items-center gap-4 mb-8">
+
+                <div
+                        class="w-16 h-16 rounded-2xl
+                               bg-[#EEF4E7]
+                               flex items-center justify-center
+                               text-[#2F5D3A] text-2xl">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 class="text-2xl font-bold text-[#1E3D2F]">
+                        Registrar Vacante
+                    </h2>
+
+                    <p class="text-gray-500">
+                        Agrega o edita vacantes
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- MENSAJE -->
+            <div th:if="${exito}"
+                 class="bg-green-100 text-green-700
+                        px-4 py-3 rounded-2xl mb-5">
+
+                <span th:text="${exito}"></span>
+
+            </div>
+
+            <!-- FORM -->
+            <form th:action="@{/vacantes/guardar}"
+                  th:object="${vacante}"
+                  method="post"
+                  class="space-y-5">
+
+                <input type="hidden" th:field="*{id}"/>
+
+                <!-- FACULTAD -->
+                <div>
+
+                    <label class="block mb-2 font-semibold text-[#1E3D2F]">
+                        Facultad
+                    </label>
+
+                    <input type="text"
+                           th:field="*{facultad}"
+                           placeholder="Ej: Ingeniería"
+                           class="w-full px-4 py-3 rounded-2xl
+                                  border border-gray-200
+                                  focus:outline-none
+                                  focus:ring-2
+                                  focus:ring-[#2F5D3A]">
+
+                </div>
+
+                <!-- CARRERA -->
+                <div>
+
+                    <label class="block mb-2 font-semibold text-[#1E3D2F]">
+                        Carrera
+                    </label>
+
+                    <input type="text"
+                           th:field="*{carrera}"
+                           placeholder="Ej: Ingeniería de Sistemas"
+                           class="w-full px-4 py-3 rounded-2xl
+                                  border border-gray-200
+                                  focus:outline-none
+                                  focus:ring-2
+                                  focus:ring-[#2F5D3A]">
+
+                </div>
+
+                <!-- VACANTES -->
+                <div>
+
+                    <label class="block mb-2 font-semibold text-[#1E3D2F]">
+                        Número de Vacantes
+                    </label>
+
+                    <input type="number"
+                           th:field="*{numVacantes}"
+                           min="1"
+                           class="w-full px-4 py-3 rounded-2xl
+                                  border border-gray-200
+                                  focus:outline-none
+                                  focus:ring-2
+                                  focus:ring-[#2F5D3A]">
+
+                </div>
+
+                <!-- BOTON -->
+                <button type="submit"
+                        class="w-full bg-gradient-to-r
+                               from-[#1E3D2F] to-[#2F5D3A]
+                               text-white py-4 rounded-2xl
+                               font-bold text-lg
+                               hover:scale-[1.02]
+                               transition duration-300
+                               shadow-lg">
+
+                    <i class="fa-solid fa-floppy-disk mr-2"></i>
+
+                    Guardar Vacante
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- TABLA -->
+        <section
+                class="bg-white rounded-3xl shadow-md p-6 xl:col-span-2">
+
+            <!-- TITULO -->
+            <div class="flex items-center gap-4 mb-6">
+
+                <div
+                        class="w-16 h-16 rounded-2xl
+                               bg-[#EEF4E7]
+                               flex items-center justify-center
+                               text-[#2F5D3A] text-2xl">
+
+                    <i class="fa-solid fa-table"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 class="text-2xl font-bold text-[#1E3D2F]">
+                        Vacantes Registradas
+                    </h2>
+
+                    <p class="text-gray-500">
+                        Lista de carreras y vacantes
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- TABLA -->
+            <div class="overflow-x-auto border border-gray-100 rounded-3xl">
+
+                <table class="w-full border-collapse">
+
+                    <!-- HEAD -->
+                    <thead>
+
+                    <tr class="bg-[#F7F8F5] text-[#1E3D2F]">
+
+                        <th class="text-left px-6 py-5 font-semibold">
+                            #
+                        </th>
+
+                        <th class="text-left px-6 py-5 font-semibold">
+                            Facultad
+                        </th>
+
+                        <th class="text-left px-6 py-5 font-semibold">
+                            Carrera
+                        </th>
+
+                        <th class="text-center px-6 py-5 font-semibold">
+                            Vacantes
+                        </th>
+
+                        <th class="text-center px-6 py-5 font-semibold">
+                            Acciones
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+                    <!-- BODY -->
+                    <tbody>
+
+                    <tr th:each="v, stat : ${vacantes}"
+                        class="border-t border-gray-100
+                               hover:bg-[#FAFBF8]
+                               transition duration-200">
+
+                        <!-- NUMERO -->
+                        <td class="px-6 py-5 font-semibold text-[#1E3D2F]"
+                            th:text="${stat.index + 1}">
+
+                        </td>
+
+                        <!-- FACULTAD -->
+                        <td class="px-6 py-5"
+                            th:text="${v.facultad}">
+
+                        </td>
+
+                        <!-- CARRERA -->
+                        <td class="px-6 py-5"
+                            th:text="${v.carrera}">
+
+                        </td>
+
+                        <!-- VACANTES -->
+                        <td class="px-6 py-5 text-center">
+
+                            <span
+                                    class="bg-[#EEF4E7]
+                                           text-[#1E3D2F]
+                                           px-4 py-2
+                                           rounded-xl
+                                           font-bold"
+                                    th:text="${v.numVacantes}">
+
+                            </span>
+
+                        </td>
+
+                        <!-- ACCIONES -->
+                        <td class="px-6 py-5 text-center">
+
+                            <div class="flex justify-center gap-3">
+
+                                <!-- EDITAR -->
+                                <a th:href="@{/vacantes/editar/{id}(id=${v.id})}"
+                                   class="bg-blue-100 text-blue-700
+                                          px-4 py-2 rounded-xl
+                                          hover:bg-blue-200
+                                          transition duration-300">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </a>
+
+                                <!-- ELIMINAR -->
+                                <a th:href="@{/vacantes/eliminar/{id}(id=${v.id})}"
+                                   onclick="return confirm('¿Eliminar esta vacante?')"
+                                   class="bg-red-100 text-red-700
+                                          px-4 py-2 rounded-xl
+                                          hover:bg-red-200
+                                          transition duration-300">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- VACIO -->
+                    <tr th:if="${#lists.isEmpty(vacantes)}">
+
+                        <td colspan="5"
+                            class="text-center py-10 text-gray-500">
+
+                            No hay vacantes registradas
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

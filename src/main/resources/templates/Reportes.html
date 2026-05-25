@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes - Sistema de Admisión</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-[#F8F7F2] font-sans flex min-h-screen">
+
+<aside class="w-72 bg-gradient-to-b from-[#1E3D2F] to-[#2F5D3A]
+              text-white p-6 flex flex-col justify-between rounded-r-3xl shadow-2xl">
+    <div>
+        <div class="mb-12">
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold">Admisión</h1>
+                    <p class="text-sm text-gray-200">Sistema UNICA</p>
+                </div>
+            </div>
+        </div>
+        <nav class="space-y-3">
+            <a href="/admin" class="flex items-center gap-3 hover:bg-white/10 transition duration-300 p-4 rounded-2xl">
+                <i class="fa-solid fa-house text-lg"></i><span>Inicio</span>
+            </a>
+
+            <a href="/vacantes" class="flex items-center gap-3 hover:bg-white/10 transition duration-300 p-4 rounded-2xl">
+                <i class="fa-solid fa-building-columns text-lg"></i><span>Vacantes</span>
+            </a>
+            <a href="/admin/reportes" class="flex items-center gap-3 bg-white/10 hover:bg-white/20 transition duration-300 p-4 rounded-2xl">
+                <i class="fa-solid fa-chart-column text-lg"></i><span>Reportes</span>
+            </a>
+        </nav>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 p-10 overflow-y-auto">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-10">
+        <div>
+            <h1 class="text-4xl font-bold text-[#1E3D2F]">Reportes</h1>
+            <p class="text-gray-500 mt-2 text-lg">Historial de procesos ejecutados</p>
+        </div>
+        <!-- Botón PDF -->
+        <a href="/admin/reportes/pdf" target="_blank"
+           class="flex items-center gap-2 bg-red-600 hover:bg-red-700
+                  text-white px-6 py-3 rounded-2xl font-bold
+                  transition duration-300 shadow-md">
+            <i class="fa-solid fa-file-pdf"></i>
+            Generar Reporte PDF
+        </a>
+    </div>
+
+    <!-- TABLA DE PROCESOS -->
+    <section class="bg-white rounded-3xl shadow-md p-6">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-[#EEF4E7] flex items-center justify-center text-[#2F5D3A] text-2xl">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold text-[#1E3D2F]">Historial de Procesos</h2>
+                <p class="text-gray-500">Cada vez que se procesó un examen</p>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto border border-gray-100 rounded-3xl">
+            <table class="w-full border-collapse">
+                <thead>
+                <tr class="bg-[#F7F8F5] text-[#1E3D2F]">
+                    <th class="text-left px-6 py-5 font-semibold">#</th>
+                    <th class="text-left px-6 py-5 font-semibold">Fecha y Hora</th>
+                    <th class="text-center px-6 py-5 font-semibold">Total Postulantes</th>
+                    <th class="text-center px-6 py-5 font-semibold">Reporte</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p, stat : ${procesos}"
+                    class="border-t border-gray-100 hover:bg-[#FAFBF8] transition duration-200">
+                    <td class="px-6 py-5 font-semibold text-[#1E3D2F]"
+                        th:text="${stat.index + 1}"></td>
+                    <td class="px-6 py-5"
+                        th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy HH:mm:ss')}"></td>
+                    <td class="px-6 py-5 text-center">
+                            <span class="bg-[#EEF4E7] text-[#1E3D2F] px-4 py-2 rounded-xl font-bold"
+                                  th:text="${p.totalPostulantes}"></span>
+                    </td>
+                    <td class="px-6 py-5 text-center">
+                        <a href="/admin/reportes/pdf" target="_blank"
+                           class="bg-red-100 text-red-700 px-4 py-2 rounded-xl
+                                      hover:bg-red-200 transition duration-300">
+                            <i class="fa-solid fa-file-pdf mr-1"></i>PDF
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(procesos)}">
+                    <td colspan="4" class="text-center py-10 text-gray-500">
+                        No hay procesos registrados
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>
